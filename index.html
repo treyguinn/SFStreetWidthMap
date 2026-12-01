@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is there room? San Francisco residential street widths</title>
+  <meta name="description" content="Map of San Francisco residential streets showing how much clear width is left between curbs and parked cars.">
+  <link rel="canonical" href="https://sfstreetwidthmap.strey.us/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Is there room? San Francisco residential street widths">
+  <meta property="og:description" content="Map of San Francisco residential streets showing how much clear width is left between curbs and parked cars.">
+  <meta property="og:url" content="https://sfstreetwidthmap.strey.us/">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <div id="app">
+    <aside id="panel">
+      <header>
+        <h1>How much room do San Francisco’s residential streets have?</h1>
+        <nav><a href="/" data-nav>Map</a><a href="/method" data-nav>Method &amp; sources</a></nav>
+      </header>
+
+      <section aria-live="polite">
+        <p class="hero" id="hero">…</p>
+        <p id="hero-text"></p>
+      </section>
+
+      <section id="controls">
+        <label class="control" for="need">Required clear width <output id="need-out"></output></label>
+        <input type="range" id="need" min="15" max="40" step="1">
+        <div class="presets" id="presets"></div>
+
+        <fieldset>
+          <legend>How to measure the clear width</legend>
+          <label><input type="radio" name="mode" value="centered"> Cars parked, lane centered on the street</label>
+          <label><input type="radio" name="mode" value="parked"> Cars parked, lane anywhere between them</label>
+          <label><input type="radio" name="mode" value="curb"> Curb to curb, no parked cars</label>
+        </fieldset>
+
+        <label class="control" for="depth">Parallel parking lane depth <output id="depth-out"></output></label>
+        <input type="range" id="depth" min="7" max="9" step="0.5">
+        <p class="hint">Angled and perpendicular parking is counted as 16 ft deep.</p>
+      </section>
+
+      <section id="detail" hidden></section>
+
+      <section>
+        <h2>Share of miles with less than…</h2>
+        <table id="compare"></table>
+      </section>
+
+      <section>
+        <h2>Every width from 15 to 40 ft</h2>
+        <div id="chart"></div>
+      </section>
+
+      <footer>
+        Estimates from city map data, not field surveys. Blocks that couldn’t be assessed are left out.
+        <a href="/method" data-nav>How this was calculated</a>.
+      </footer>
+    </aside>
+
+    <main>
+      <div id="map" role="application" aria-label="Map of San Francisco residential streets"></div>
+      <div id="map-tools">
+        <input id="search" list="street-names" placeholder="Find a street" aria-label="Find a street">
+        <datalist id="street-names"></datalist>
+        <button type="button" id="sanchez">Sanchez Street</button>
+        <button type="button" id="citywide">Whole city</button>
+      </div>
+      <ul id="legend">
+        <li><span class="key short"></span><span id="legend-short"></span></li>
+        <li><span class="key meets"></span><span id="legend-meets"></span></li>
+        <li><span class="key na"></span>Not assessed</li>
+      </ul>
+      <p id="load-status" role="status">Loading streets…</p>
+    </main>
+
+    <article id="method" hidden></article>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
