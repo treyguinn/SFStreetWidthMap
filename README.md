@@ -44,6 +44,10 @@ Config is in `wrangler.jsonc` (Worker name `sf-street-width-map`).
 - Confirm the current fire code edition and wording.
 - Derived data includes OpenStreetMap information (ODbL).
 
+## License
+
+The code is released under the [MIT License](LICENSE). The data has its own terms, below.
+
 ## Data licensing
 
 City datasets from https://data.sf.gov are published under the Public Domain Dedication and License.

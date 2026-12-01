@@ -1,6 +1,7 @@
 {
   "name": "sf-street-width",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "data": ".venv/bin/python pipeline/download.py && .venv/bin/python pipeline/build.py",
